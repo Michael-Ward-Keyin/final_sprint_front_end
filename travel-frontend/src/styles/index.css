@@ -1,0 +1,144 @@
+/* ---- layout + theme tokens ---- */
+:root {
+  --bg: #0b0c10;
+  --panel: #12141a;
+  --text: #e8eef5;
+  --muted: #a9b3c1;
+  --border: #242833;
+  --accent: #4aa3ff;
+  --accent-weak: rgba(74, 163, 255, 0.12);
+  --row-alt: rgba(255,255,255,0.03);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* ---- 2-pane layout: sidebar + main ---- */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+  min-height: 100%;
+}
+
+aside { display: grid; gap: 12px; }
+
+/* stack on small screens */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- reusable panel ---- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* lists inside panels */
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel li + li { margin-top: 6px; }
+
+/* sidebar buttons (cities/airports) */
+.panel button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 60ms ease;
+}
+.panel button:hover { background: var(--row-alt); }
+.panel button:active { transform: translateY(1px); }
+.panel button.selected {
+  background: var(--accent-weak);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-weak) inset;
+}
+
+/* inputs in panels */
+.panel label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+.panel select, .panel input[type="datetime-local"], .panel input[type="text"] {
+  color: var(--text);
+  background: #0e1116;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+}
+.panel select:focus,
+.panel input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-weak);
+}
+
+/* ---- flights table ---- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* sticky header for long lists */
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #0f131a;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: .02em;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 14px;
+}
+.table tbody tr:nth-child(odd) { background: var(--row-alt); }
+.table tbody tr:hover { background: rgba(255,255,255,0.05); }
+
+/* horizontal scroll on narrow screens */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+/* small helper for error text */
+.error { color: #ff6b6b; }
